@@ -73,6 +73,8 @@ You will see the following structure in the root folder.
 Simply execute the following command to run this project.
 
     ng serve
+	
+NOTE: if you see some errors in the terminal when run this command, try to switch to **Administrator** role and run again.
    
 You will see the following info in the terminal.
 
