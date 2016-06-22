@@ -113,7 +113,7 @@ Add the **router-outlet**.
 	
 Run the application, you will see the following screen.
 
-！[Router works])(https://github.com/hantsy/angular2-sample/wiki/router-works.png)
+！[Router works](https://github.com/hantsy/angular2-sample/wiki/router-works.png)
 
 Let's add some Post data and display them.
 
@@ -160,7 +160,7 @@ Open  *src\app\posts\posts.compoennts.html*.
 
 Save all files, the home page is refreshed, you will see the following screen.	
 	
-！[Posts works])(https://github.com/hantsy/angular2-sample/wiki/posts-works.png)
+！[Posts works](https://github.com/hantsy/angular2-sample/wiki/posts-works.png)
 
 Next, we will try to implement the master-detail pattern, click the link in post list(master view), and pass an **Id** as parameter, and go to post details view, and display the details of the Post.
 
@@ -276,7 +276,7 @@ Save all files, after the browser is refreshed.
 
 In the post list view, click the link on the **id** field, it will navigate to post details view, as the following screen.
 
-！[Details works])(https://github.com/hantsy/angular2-sample/wiki/details-works.png)	
+！[Details works](https://github.com/hantsy/angular2-sample/wiki/details-works.png)	
 
 
 
