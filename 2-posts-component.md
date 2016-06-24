@@ -1,8 +1,13 @@
-#Create components
+#Create a simple master-detail view
 
 Let's create a few components to implement a simple master details view.
 
-## Greate a Post list component
+* The master view display a list of posts
+* When click the link of the every post, go to the details view to display the selected post info.
+* In the details view, it is possible to go back to the master view through a link.
+
+
+## Greate master view
 
 Open a terminal, switch to the project root folder, and use Angular CLI to generate new components
 
@@ -278,6 +283,67 @@ In the post list view, click the link on the **id** field, it will navigate to p
 
 ![Details works](https://github.com/hantsy/angular2-sample/wiki/details-works.png)	
 
+##Common layout
 
+In the post details view, there is a link to go back to post list view. We can move it to common navigation bar and share it between different components.
+
+Generally, a page layout could be consist of header, sidebar, content body, and footer section, and only content section are replaced with different content in different views.
+
+In this sample, we will create a simple header and footer components to demonstrate the page layout.
+
+Modify the `AppComponent` template file *app.component.html*, and act as the common layout for all chidren components.
+
+	<app-header>
+	</app-header>
+	<h1>
+	  {{title}}
+	</h1>
+	<router-outlet></router-outlet>
+	<app-footer>
+	</app-footer>
+	
+Create a `HeaderComponent` and `FooterComponent` in the *src\app\shared*.	
+
+The content of the *header.component.ts*.
+	
+	import { Component } from '@angular/core';
+	import { ROUTER_DIRECTIVES } from '@angular/router';
+
+	@Component({
+	  moduleId: module.id,
+	  selector: 'app-header',
+	  templateUrl: 'header.component.html',
+	  directives: [ROUTER_DIRECTIVES]
+	})
+	export class HeaderComponent {
+	}
+
+The content of the *header.component.html*.
+	
+	<ul>
+		<li><a [routerLink]="['/']">Post List</a></li>
+	</ul>
+
+The content of *footer.component.ts*, unlike other component, in `FooterComponent`, use a inline template string.
+
+import { Component } from '@angular/core';
+import { ROUTER_DIRECTIVES } from '@angular/router';
+
+	@Component({
+	  moduleId: module.id,
+	  selector: 'app-footer',
+	  template: '<hr><div>{{copyright}}</div>'
+	})
+	export class FooterComponent {
+	  copyright = 'Copyright 2016 @ Hantsy';
+	}
+	
+Run the application again, you will see the following screen in the post details view.
+
+![Common layout](https://github.com/hantsy/angular2-sample/wiki/common-layout.png)		
+
+Click the **Post list** link at the top of this page, it will be back to the post list.
 
 ##Summary
+
+In this post, we created some compoennts, and create a common layout for the chidren compoennts. Also experienced the new Angular Router and used it to navigate between master view(`PostsComponent`) and details view(`PostDetailsComponent`).
