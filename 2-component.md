@@ -1,4 +1,4 @@
-#Create a simple master-detail view
+#Display post list and post details
 
 Let's create a few components to implement a simple master details view.
 
