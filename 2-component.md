@@ -7,7 +7,7 @@ Let's create a few components to implement a simple master details view.
 * In the details view, it is possible to go back to the master view through a link.
 
 
-## Greate master view
+## Generate new posts component
 
 Open a terminal, switch to the project root folder, and use Angular CLI to generate new components
 
@@ -23,9 +23,9 @@ You will see the following info.
 	create src\app\posts\shared\index.ts    
 	
 
-By default, the newly created compoennts will be generated into a new folder under *src\app* folder.
+By default, the newly created compoennts will be generated into a new folder *posts* under *src\app* folder.
 
-**posts.component.ts** declares a component named `PostsComponent`
+**posts.component.ts** declares a component named `PostsComponent`.
 
 Open the **posts.component.ts** file.
 
@@ -97,7 +97,7 @@ Then update the dependencies.
 
 	npm update	
 	
-**NOTE**: Angular RC1 deprecated the router in the beta stage, and introduced new router. In RC2, the router was redigned again, the new router version jumps to 3.0.0.	
+**NOTE**: Angular RC1 deprecated the router in the beta stage, and introduced a new router. In RC2, the router was redigned again, the new router version jumps to 3.0.0.	
 
 Create a file in *src\app\*, named **app.routes.ts**.
 
@@ -169,7 +169,7 @@ Save all files, the home page is refreshed, you will see the following screen.
 
 Next, we will try to implement the master-detail pattern, click the link in post list(master view), and pass an **Id** as parameter, and go to post details view, and display the details of the Post.
 
-##Create post details view
+##Display post details
 
 Enter the *src\app\posts* folder.
 
@@ -177,7 +177,7 @@ Create a new compoent named `PostDetailsComponent`.
 	
 	ng g component --flat PostDetails
  
-**--flat** tell **ng** command to skip creating the component folder and generate files in the current folder.
+**--flat** tells **ng** command to skip creating the component folder and generate files in the current folder.
 
 To share the data between master view and details view, create a `PostService`. 
 
