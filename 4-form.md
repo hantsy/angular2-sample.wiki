@@ -4,9 +4,9 @@ Angular 2 RC2 introduced a new sub package(search @angular/forms in https://npmj
 
 In this post, we will focus on if form submission and validation works.
 
-## Install new @angular/forms
+## Enable new @angular/forms
 
-Run this command to add new `angular/forms` into your project. Currently the newest version is 0.2.0.
+Run this command to add new `@angular/forms` into your project. At the moment, the newest version is 0.2.0.
 
 	npm install --save @angular/forms
 	
@@ -19,6 +19,20 @@ Open *src/system-config.ts*, add *@angular/forms* to **barrels** array.
 		'@angular/forms',
 		//...
 	]	
+	
+Open *src/app/main.ts* file.
+
+	import { disableDeprecatedForms, provideForms } from '@angular/forms';
+
+	//...
+	
+	bootstrap(AppComponent, [
+	  //...
+	  disableDeprecatedForms(),
+	  provideForms(),
+	]);	
+	
+Import `disableDeprecatedForms` and `provideForms` from package `@angular/forms`. Add ` disableDeprecatedForms(), provideForms(),` to bootstrap method to disable the form processing in `@angular/commons`, and the new one in `@angular/forms`.	
 
 Next, we create a new component to use it.
 
@@ -57,7 +71,9 @@ Replace the content of *NewPostComponent.html* with:
 	  </button>
 	</form>
 
-There are two fields bound in this form, `title` and `content`. The form control is bound to `f`, there is a `save` method to submit form. `f.value` is the model boung to this form, in this sample is `post`(a `PostForm` instance) ,`f.valid` is true if all value of controls in this form are valid. The value of `title` is bound to `post.title`(a `title` field of a `PostForm` instance), `title` input control can be access via `#title`.  if the evalutation result of expression `title.valid || (title.pristine && !f.submitted)` is true, the validation error will be hidden. Like Angular 1.x, the state of an input control could be `pristine`, `valid` or `invalid`.
+There are two fields bound in this form, `title` and `content`. The form control is bound to `f`, there is a `save` method to submit form. `f.value` is the model boung to this form, in this sample is `post`(a `PostForm` instance) ,`f.valid` is true if all value of controls in this form are valid. 
+
+The value of `title` is bound to `post.title`(a `title` field of a `PostForm` instance), `title` input control can be access via `#title`.  if the evalutation result of expression `title.valid || (title.pristine && !f.submitted)` is true, the validation error will be hidden. Like Angular 1.x, the state of an input control could be `pristine`, `valid` or `invalid`.
 
 The conent processing is similar with title.
 
@@ -100,11 +116,13 @@ The `(click)` event emtis, `save` will be called. If the form is validated succe
 
 No worry about the `PostService` now. I will describe it in the further posts.
 
+##Run it
+
 Run the project in command line.
 
 	ng serve
 	
-After it is started, click *New Post* link to switch to *New Post* page.
+After it is started, open browser and navigate [http://localhost:4200](http://localhost:4200). At the header of the home page, click *New Post* link to switch to *New Post* page.
 
 Leave the title and content fields blank, click *Save* button and try to submit form. You should the similar screen like the following.
 
