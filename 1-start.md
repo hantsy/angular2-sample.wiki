@@ -1,12 +1,12 @@
 #Getting Started
 
+After couples of beta releases and 7 RC releases, Angular 2 GA is available now.
+
 Angular2 is a compoenent based frontend framework, and completely refactored from Angular 1.
 
 Angular 2 provides several approaches to start a new Angular 2 project.
 
-1. The official [quickstart](https://github.com/angular/quickstart) is available for [the official quickstart tutorial](https://angular.io/docs/ts/latest/quickstart.html), and provides the essential resource of starting a new Angular 2 project.
-2. The official [Angular2 seed](https://github.com/angular/angular2-seed) provides the simplest project skeleton, and it supports webpack and systemjs.
-3. [Angular CLI](https://github.com/angular/angular-cli) provides command assitance to create a new project skeleton and generate Angular 2 facilities.
+[Angular CLI](https://github.com/angular/angular-cli) provides command assitance to create a new project skeleton and generate Angular 2 facilities.
 
 I would like use Angular CLI to start a new project.
 
@@ -26,8 +26,8 @@ When it is done, a new command named **ng** should be available in the system pa
 You will see the following info.
 
     >ng --version
-    angular-cli: 1.0.0-beta.5
-    node: 6.2.0
+    angular-cli: 1.0.0-beta.14
+    node: 6.5.0
     os: win32 x64
     
 ## Create a new project
@@ -50,19 +50,7 @@ When it is completed, a new folder named **angular2-sample** is created for this
     
 You will see the following structure in the root folder.
 
-    +-- config
-    +-- dist
-    +-- e2e
-    +-- node_modules
-    +-- public 
-    +-- tmp
-    +-- src
-    +-- typings
-    |-- angular-cli.json
-    |-- angular-cli-build.js
-    |-- package.json
-    |-- tslint.json
-    |-- typings.json
+![1-hello-tree.png](https://github.com/hantsy/angular2-sample/wiki/1-hello.png)
     
 **config** folder includes the environment related configuration, when you build this project, add an extra `--environment` to switch to another environment configuration. **Karma** and **Protractor** configuration are also placed in this folder.
 
@@ -70,13 +58,12 @@ You will see the following structure in the root folder.
 
 **node_modules** includes the NPM dependencies defined in the **package.json** file.
 
-**tmp** is use for storing some temp files when building the project.
-
 **src** includes the source codes of this project, all our development codes will be placed into this folder.
 
 **e2e** includes the end to end test codes for this project.
 
-**typings** includes the TypeScript specific definition reference for this project.
+**tslint** is the Typescript grammar checking configuration.
+
  
 ## Run the project
 
@@ -106,4 +93,7 @@ By default the project will run on port 4200. Open your browser and navigate htt
 
 Awesome, it works.
 
-    
+Alternatively, Angular team provides some repositories to start a Angular2 quickly. 
+
+1. The official [quickstart](https://github.com/angular/quickstart) is available for [the official quickstart tutorial](https://angular.io/docs/ts/latest/quickstart.html), and provides the essential resource of starting a new Angular 2 project.
+2. The official [Angular2 seed](https://github.com/angular/angular2-seed) provides the simplest project skeleton, and it supports webpack and systemjs.    

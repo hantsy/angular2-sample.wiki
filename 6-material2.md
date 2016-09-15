@@ -37,7 +37,7 @@ Open *angular-cli-build.js*, add **'@angular2-material/\*\*/\*'** at the end of 
 	
 ## Configure SystemJS
 
-Configure material 2 modules in the systemjs config file, and let SystemJS can find and load them correctly.
+Configure material 2 modules in the systemjs config file, and let SystemJS find and load them correctly.
 
 	/***********************************************************************************************
 	 * User Configuration.
