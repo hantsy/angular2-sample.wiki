@@ -1,348 +1,549 @@
-#Display post list and post details
+# Getting Started
 
-Let's create a few components to implement a simple master details view.
+In [the first post](https://github.com/hantsy/angular2-sample/wiki/1-start), we used Angular CLI to generate the project skeleton, and used `ng serve` to run this application on Angular CLI built-in webpack dev server.
 
-* The master view display a list of posts
-* When click the link of the every post, go to the details view to display the selected post info.
-* In the details view, it is possible to go back to the master view through a link.
+Now we could add more components, Angular CLI provides `ng generate` to create a component quickly. Follow what we have done in [Getting started with Angular 1.5 and ES6](https://github.com/hantsy/angular-es6-sample/wiki), we will create a simple blog application.
 
+You can get [source codes from Github](https://github.com/hantsy/angular2-sample).
 
-## Generate new posts component
+## Generate posts component
 
-Open a terminal, switch to the project root folder, and use Angular CLI to generate new components
+Enter the project root folder, and generate a new component via:
 
-	ng g component posts
+```
+ng g component posts
+```
 
 You will see the following info.
 
-	create src\app\posts\posts.component.css
-	create src\app\posts\posts.component.html
-	create src\app\posts\posts.component.spec.ts
-	create src\app\posts\posts.component.ts 
-	create src\app\posts\index.ts           
-	create src\app\posts\shared\index.ts    
-	
+```
+create src\app\posts\posts.component.css
+create src\app\posts\posts.component.html
+create src\app\posts\posts.component.spec.ts
+create src\app\posts\posts.component.ts 
+```
 
-By default, the newly created compoennts will be generated into a new folder *posts* under *src\app* folder.
+By default, it will create a new folder under *src\app* folder, named *posts*. And the newly created component will be generated into the *posts* folder.
 
-**posts.component.ts** declares a component named `PostsComponent`.
+Have a look at the content of *posts.component.ts* file. 
 
-Open the **posts.component.ts** file.
+```typescript
+import { Component, OnInit } from '@angular/core';
 
-	@Component({
-	  moduleId: module.id,
-	  selector: 'app-posts',
-	  templateUrl: 'posts.component.html',
-	  styleUrls: ['posts.component.css']
-	})
-	export class PostsComponent implements OnInit {
-		//...
-	}
+@Component({
+  selector: 'app-posts',
+  templateUrl: './posts.component.html',
+  styleUrls: ['./posts.component.css']
+})
+export class PostsComponent implements OnInit {
 
-**posts.component.css** is a CSS style file used for `PostsComponent`, **posts.component.html** is the template file for `PostsComponent`. 
+  constructor() { }
 
-**posts.component.spec.ts** is the unit test.
+  ngOnInit() {
+  }
 
+}
+```
 
-	import { By }           from '@angular/platform-browser';
-	import { DebugElement } from '@angular/core';
+It declares a component named `PostsComponent`.
 
-	import {
-	  beforeEach, beforeEachProviders,
-	  describe, xdescribe,
-	  expect, it, xit,
-	  async, inject
-	} from '@angular/core/testing';
+*posts.component.css* is the component specific CSS style file used for `PostsComponent`, **posts.component.html** is the template file for `PostsComponent`. 
 
-	import { PostsComponent } from './posts.component';
+*posts.component.spec.ts* is the unit test file.
 
-	describe('Component: Posts', () => {
-	  it('should create an instance', () => {
-		let component = new PostsComponent();
-		expect(component).toBeTruthy();
-	  });
-	});
+```typescript
+import { TestBed, async } from '@angular/core/testing';
+import { PostsComponent } from './posts.component';
 
-**index.ts**(in *src\app*) exposes the `PostsComponent` as module.
+describe('Component: Posts', () => {
+  it('should create an instance', () => {
+    let component = new PostsComponent();
+    expect(component).toBeTruthy();
+  });
+});
+```
 
-	export * from './posts.component';
-
-**shared\index.ts** is an empty file now, it is a placeholder to expose the common classes in the *shared* folder. 
-
-## Display post list
-
-By default when you run this project, it displays the content of `AppComponent`, it is the root component of other components.
-
-Open the *src\index.html*.
-
-	<body>
-		<app-root>Loading...</app-root>
-		//...
-	</body>	
-
-**app-root** is the selector of `AppComponent`.
-
-*src\app.component.html* is the base template of this application. Now what we want is when users navigate the home page(http://localhost:4200), display the Post list.
-
-This navigation work can be done through the new angular router.
-
-Add the newest angular router in the *pakcage.json* file.
-
-    "dependencies": {
-		//...
-		"@angular/router": "3.0.0-alpha.7",
-	}
-
-Then update the dependencies.
-
-	npm update	
-	
-**NOTE**: Angular RC1 deprecated the router in the beta stage, and introduced a new router. In RC2, the router was redigned again, the new router version jumps to 3.0.0.	
-
-Create a file in *src\app\*, named **app.routes.ts**.
-
-	import { PostsComponent} from './posts/';
-
-	export const AppRoutes = [
-		  { path: '', component: PostsComponent }
-	];
-	
-Open the *src\app.component.html*.
-
-Add the **router-outlet**.
-
-	<h1>
-	  {{title}}
-	</h1>
-	<router-outlet></router-outlet>	
-	
-Run the application, you will see the following screen.
-
-![Router works](https://github.com/hantsy/angular2-sample/wiki/router-works.png)
-
-Let's add some Post data and display them.
-
-Open *src\app\posts\posts.compoennts.ts* file.
-
-	export class PostsComponent implements OnInit {
-
-	  posts: Post[];
-
-	  constructor() { }
-
-	  ngOnInit() {
-		this.posts = [
-		  { id: 1, title: 'Fist Post ', content: 'Content of First Post' },
-		  { id: 2, title: 'Second Post ', content: 'Content of Second Post' },
-		  { id: 3, title: 'Third Post ', content: 'Content of Third Post' }
-		];
-	  }
-
-	}
-
-Creat a new file *src\app\posts\shared\post.model.ts*, it is a model class wrap the Post fields.	
-
-	export class Post {
-	  id: number;
-	  title: string;
-	  content: string;
-	}
-
-Add `import` in *src\app\posts\posts.compoennts.ts*.
-
-	import {Post} from './shared/post.model';
-	
-Open  *src\app\posts\posts.compoennts.html*.
-
-	<p>
-		posts works!
-	</p>
-	<ul>
-		<li *ngFor="let post of posts">
-			{{post.id}} {{post.title}}, {{post.content}}
-		</li>
-	</ul>
-
-Save all files, the home page is refreshed, you will see the following screen.	
-	
-![Posts works](https://github.com/hantsy/angular2-sample/wiki/posts-works.png)
-
-Next, we will try to implement the master-detail pattern, click the link in post list(master view), and pass an **Id** as parameter, and go to post details view, and display the details of the Post.
-
-##Display post details
-
-Enter the *src\app\posts* folder.
-
-Create a new compoent named `PostDetailsComponent`.
-	
-	ng g component --flat PostDetails
- 
-**--flat** tells **ng** command to skip creating the component folder and generate files in the current folder.
-
-To share the data between master view and details view, create a `PostService`. 
-
-    ng g service Post   										 
-
-I will generate two files under *src* folder, *post.service.ts* and test file *post.service.spec.ts*.
-
-	import { Injectable } from '@angular/core';
-	import {Post} from './posts/shared/post.model';
-
-	@Injectable()
-	export class PostService {
-	  posts: Post[] = [
-		{ id: 1, title: 'Fist Post ', content: 'Content of First Post' },
-		{ id: 2, title: 'Second Post ', content: 'Content of Second Post' },
-		{ id: 3, title: 'Third Post ', content: 'Content of Third Post' }
-	  ];
-
-	  constructor() { }
-
-	  getPosts(): Post[] {
-		return this.posts;
-	  }
-
-	  getPost(id: number):Post {
-		return this.posts.find(post => post.id == id);
-	  }
-
-	}
-	
-The `PostService` is Angular service and annotated with `@Injectable()`. Add two methods to get all posts and get post by id. 
-
-**NOTE**: in the real project, the posts should be retrieved from REST APIs. We will implement them later in the further posts.
-
-Open the *src\app\posts\posts.compoent.ts* file, add some modification.
-
-	//...
-	import {ROUTER_DIRECTIVES} from '@angular/router';
-	import {PostService} from '../post.service';
-
-	@Component({
-	  //...
-	  directives: [ROUTER_DIRECTIVES],
-	  providers:[PostService]
-	})
-	export class PostsComponent implements OnInit {
-
-	  posts: Post[];
-
-	  constructor( public postService:PostService) { }
-
-	  ngOnInit() {
-		this.posts = this.postService.getPosts();
-	  }
-
-	}
-
-Inject `PostService` into `PostsComponent` via constructor arguments, do not forget declare **providers** in `@Component` annotation. We also declare  **directives**(`ROUTER_DIRECTIVES`) are used in this component template.
-
-Open the *src\app\posts\posts.compoent.html* file, add link to navigate to post details view.
-
-	//...
-	<a [routerLink]="['/posts', post.id, 'details']">{{post.id}}</a>, {{post.title}}, {{post.content}}
-	//...
-
-Define route rule in the `src\app\app.routes.ts` file.
-
-	{ path: 'posts/:id/details', component: PostDetailsComponent },
-
-Open the *src\app\posts\post-details.compoent.ts* file. Add codes to retrieve post details via the getPost method of `PostService`.
-
-	//...
-	import {ROUTER_DIRECTIVES, ActivatedRoute} from '@angular/router';
-	import {PostService} from '../post.service';
-
-	@Component({
-	//...
-	 directives: [ROUTER_DIRECTIVES],
-	  providers:[PostService]
-	})
-	export class PostDetailsComponent implements OnInit {	
-	  post:Post;
-
-	  constructor(public route:ActivatedRoute, public postService:PostService) {}
-
-	  ngOnInit() {
-		this.post= this.postService.getPost(this.route.snapshot.params['id']);
-	  }
-	}
-
-Utilize a `ActivatedRoute` to get the parameter **id**, and retrieve a single Post via the parameter id. Same as `PostsComponent`, declare providers and directives used in this component.
-
-Open the *src\app\posts\post-details.compoent.html* template, add a link to go back to post list view, and display the data.
-
-	<a [routerLink]="['/']">Post list</a>
-	<div>{{post.id}}</div>
-	<div>{{post.title}}</div>
-	<div>{{post.content}}</div>	
-	
-Save all files, after the browser is refreshed. 
-
-In the post list view, click the link on the **id** field, it will navigate to post details view, as the following screen.
-
-![Details works](https://github.com/hantsy/angular2-sample/wiki/details-works.png)	
-
-##Common layout
-
-In the post details view, there is a link to go back to post list view. We can move it to common navigation bar and share it between different components.
+## Common layout
 
 Generally, a page layout could be consist of header, sidebar, content body, and footer section, and only content section are replaced with different content in different views.
 
-In this sample, we will create a simple header and footer components to demonstrate the page layout.
+In this sample, we will create a simple navbar as header and footer components to demonstrate the page layout.
 
-Modify the `AppComponent` template file *app.component.html*, and act as the common layout for all chidren components.
+Modify the `AppComponent` template file *app.component.html*, which act as the template layout for all chidren components.
 
-	<app-header>
-	</app-header>
-	<h1>
-	  {{title}}
-	</h1>
-	<router-outlet></router-outlet>
-	<app-footer>
-	</app-footer>
+```html
+<app-navbar>
+</app-navbar>
+<h1>
+  {{title}}
+</h1>
+<app-footer>
+</app-footer>
+```
+
+I will use the same layout in my [Angular 1.5 and ES6 sample](https://github.com/hantsy/angular-es6-sample/).	
 	
-Create a `HeaderComponent` and `FooterComponent` in the *src\app\shared*.	
-
-The content of the *header.component.ts*.
+In the project root folder, install bootstrap and Ng2Bootstrap(the Angular 2 compatible component and directives).	
 	
-	import { Component } from '@angular/core';
-	import { ROUTER_DIRECTIVES } from '@angular/router';
+```
+npm install ng2-bootstrap bootstrap@next --save 
+``` 
 
-	@Component({
-	  moduleId: module.id,
-	  selector: 'app-header',
-	  templateUrl: 'header.component.html',
-	  directives: [ROUTER_DIRECTIVES]
-	})
-	export class HeaderComponent {
-	}
+You should includes the bootstrap css file.
 
-The content of the *header.component.html*.
+Add the bootstrap css path in *angular-cli.json*.
+
+```javascript
+//...
+  "styles": [
+	"styles.css",
+	"../node_modules/bootstrap/dist/css/bootstrap.min.css"
+  ],
+//...	  
+```
+
+Follow the [Angular 2 official style guild](), generate navbar and footer components in *app/shared* folder.
+
+Enter *app/shared* folder, execute the following command.
+
+```
+ng g component navbar --flat
+```
+
+**--flat** tells `ng` command do not create a new folder for the created component.
+
+It generates 4 files for navbar compoent, similar witht the former posts component.
+
+Replace the template content of *navbar.component.html* file.
+
+```html
+<nav class="navbar navbar-fixed-top navbar-light bg-faded">
+  <div class="container">
+    <a class="navbar-brand" [routerLink]="['/home']" ><i class="fa fa-home"></i>ANGULAR2 SAMPLE</a>
+    <button class="navbar-toggler hidden-sm-up" type="button" data-toggle="collapse" data-target="#exCollapsingNavbar" aria-controls="exCollapsingNavbar2"
+      aria-expanded="false" aria-label="Toggle navigation">
+    &#9776;
+  </button>
+
+    <!-- Collect the nav links, forms, and other content for toggling -->
+
+    <div class="collapse navbar-toggleable-xs" id="exCollapsingNavbar">
+      <ul class="nav navbar-nav">
+        <li class="nav-item" [routerLinkActive]="['active']"><a class="nav-link" [routerLink]="['/posts']"  >{{'posts'}}</a></li>
+        <li class="nav-item" [routerLinkActive]="['active']"><a class="nav-link" [routerLink]="['/posts', 'new']"  >{{'new-post'}}</a></li>
+        <li class="nav-item" [routerLinkActive]="['active']"><a class="nav-link" [routerLink]="['/about']"  >{{'about'}}</a></li>
+      </ul>
+
+      <!-- /.navbar-collapse -->
+    </div>
+  </div>
+  <!-- /.container-fluid -->
+</nav>
+```
+
+Generate footer component.
+
+```
+ng g component footer
+```
+
+Fill the following content in *footer.component.html* file.
+
+```html
+<footer class="bg-faded" style="background-color: #e3f2fd;">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 ">
+      </div>
+      <div class="col-md-6">Copyright: HantsyLabs</div>
+    </div>
+  </div>
+  <!-- /.container-fluid -->
+</footer>
+```
+
+Angular 2.0 RC5 introduces a new `NgModule` to organize the logic structure. To use them, we have to import thme in `app.module.ts` and declares them in `declarations` of `NgModule` annotation.
+
+```typescript
+
+import {NavbarComponent} from './shared/navbar.component';
+import {FooterComponent} from './shared/footer.component';
+
+@NgModule({
+declarations:[NavbarComponent, FooterComponent]
+})
+
+A more flexible approach is creating a `SharedModule` for this fragment like components, directives, pipes, etc. and import this module in *app.module.ts*.
+
+```typescript
+mport { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+
+import { NavbarComponent } from './navbar.component';
+import { FooterComponent } from './footer.component';
+
+
+@NgModule({
+  imports: [
+    CommonModule,
+    RouterModule
+  ],
+  declarations: [
+    NavbarComponent,
+    FooterComponent
+    ],
+  exports: [
+    NavbarComponent,
+    FooterComponent
+  ],
+})
+export class SharedModule { }
+```
+
+Import it in *app.module.ts*.
+
+```typescript
+import { SharedModule } from './shared/shared.module';
+//...
+
+@NgModule({
+  declarations: [
+    AppComponent
+  ],
+  imports: [
+  //...
+  SharedModule,
+  //...
+  }]
+export class AppModule { }
+```
+
+When the application is reloaded, you will see the app component is decorated with navbar and footer.
+
+
+## Route
+
+To navigate between pages, you have to define routing rules to make all page oriented components work.
+
+Generates some samples components/modules for demonstration.
+
+In the project root folder.
+
+```
+ng g module home --routing
+```
+
+It will generate home component files, and an extra *home.module.ts* and *home-routing.module.ts*.
+
+Declares `HomeComponent` in *home.module.ts*.
+
+```typescript
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { HomeRoutingModule } from './home-routing.module';
+import { HomeComponent } from './home.component';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    HomeRoutingModule
+  ],
+  declarations: [HomeComponent]
+})
+export class HomeModule { }
+```
+
+In `home.module.ts` file, it imports another module file, *home-routing.module.ts*.
+
+```javascript
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+import { HomeComponent } from './home.component';
+
+const routes: Routes = [
+  { path: 'home', component: HomeComponent }
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule],
+  providers: []
+})
+export class HomeRoutingModule { }
+```
+
+The *routes* defines the routing rules for this module, and we also wrap this definition in to a standard Angular 2 `NgModule`.
+
+Create another sample module, named about.
+
+```
+ng g module about --routing
+```
+
+The content of *about.module.ts*:
+ 
+```typescript
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { AboutRoutingModule } from './about-routing.module';
+import { AboutComponent } from './about.component';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    AboutRoutingModule
+  ],
+  declarations: [AboutComponent]
+})
+export class AboutModule { }
+```
+
+The content of *about-routing.module.ts*:
+
+```typescript
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+
+import { AboutComponent } from './about.component';
+
+const routes: Routes = [
+  { path: 'about', component: AboutComponent }
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule],
+  providers: []
+})
+export class AboutRoutingModule { }
+```
+
+We have added home and about link in navbar. Two directives are used: `routerLink` and `routerLinkActive`. `routerLink` will process the target route and `routerLinkActive` will toggle css class when the link is active or not.
+
+Import these modules into *app.module.ts*.
+
+```typescript
+import { HomeModule } from './home/home.module';
+import { AboutModule} from './about/about.module';
+
+@NgModule({
+	//...
+  imports: [
+	//...
+    HomeModule,
+    AboutModule
+  ],
+```
+
+Do not forget add route-outlet directive into *app.compoent.html* file.
+
+```html
+<app-navbar></app-navbar>
+<div class="page">
+  <div class="container">
+    <router-outlet></router-outlet>
+  </div>
+</div>
+<app-footer></app-footer>
+```
+
+Add css to adjust the default layout, add the following into *styles.css*.
+
+```css
+.page {
+  margin-top: 80px;
+  min-height: 600px;
+}
+```
+
+Now run this application again, you could navigate between home and about via links in navbar.
+
+### Loading module lazily
+
+By default, as above settings, all modules will be loadded when application is started.
+
+The new router supports loading modules lazily as possible.
+
+Generates more componets in posts folder, such as new-post, post-details, edit-post.
+
+```
+ng g component new-post --flat
+ng g component edit-post --flat
+ng g component post-details --flat
+```
+
+Add these modules into *posts.module.ts*.
+
+```typescript
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import {FormsModule} from '@angular/forms';
+
+import { PostsRoutingModule } from './posts-routing.module';
+import { PostsComponent } from './posts.component';
+import { NewPostComponent } from './new-post.component';
+import { EditPostComponent } from './edit-post.component';
+import { PostDetailsComponent } from './post-details.component';
+
+@NgModule({
+  imports: [
+    CommonModule,
+    FormsModule,
+    PostsRoutingModule
+  ],
+  declarations: [
+    PostsComponent,
+    NewPostComponent,
+    EditPostComponent,
+    PostDetailsComponent
+  ]
+})
+export class PostsModule { }
+```
+
+And defines routing rules in *posts-routing.module.ts*.
+
+```typescript
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+
+import { PostsComponent } from './posts.component';
+import { NewPostComponent } from './new-post.component';
+import { EditPostComponent } from './edit-post.component';
+import { PostDetailsComponent } from './post-details.component';
+
+const routes: Routes = [
+  { path: '', redirectTo: 'home' },
+  { path: 'home', component: PostsComponent },
+  { path: 'new', component: NewPostComponent },
+  { path: 'edit/:id', component: EditPostComponent },
+  { path: 'view/:id', component: PostDetailsComponent },
+];
+
+@NgModule({
+  imports: [RouterModule.forChild(routes)],
+  exports: [RouterModule],
+  providers: []
+})
+export class PostsRoutingModule { }
+```
+
+In `app-routing.module.ts` file, add:
+
+```typescript
+const routes: Routes = [
+  { path: '', redirectTo: '/home', pathMatch: 'full' }
+  { path: 'posts', loadChildren: 'app/posts/posts.module#PostsModule' },
+];
+```
+
+The first routing defines an empty **path** property, it means this is the default path of this application. It will redirectTo */home*(the path of HomeComponent).
+
+The second routing rule uses the lazy way to load *PostsModule* when navigates */posts* prefix urls. At runtime, it will append */posts* as prefix to all urls defined in the *posts-routing.module.ts* file.
+
+You can add another routing to process the notfound path, use *\*\** as path value, put this definition at the last postion of the routes array.
+
+```
+{ path: '**', component:PageNotFoundComponent}
+```
+
+Now try to navigate posts and new-post links in navbar, and notice the network tracking in your Chrome developer tools.
+
+## Display post list
+
+Open *src\app\posts\posts.compoennts.ts* file, add posts data in *ngOnInit* method.
+
+```typescript
+export class PostsComponent implements OnInit {
+  posts: Post[];
+
+  constructor() { }
+
+  ngOnInit() {
+    this.posts = [
+      {
+        id: 1,
+        title: 'Getting started with REST',
+        content: 'Content of Getting started with REST',
+        createdAt: '9/22/16 4:15 PM'
+      },
+      {
+        id: 2,
+        title: 'Getting started with AngularJS 1.x',
+        content: 'Content of Getting started with AngularJS 1.x',
+        createdAt: '9/22/16 4:15 PM'
+      },
+      {
+        id: 3,
+        title: 'Getting started with Angular2',
+        content: 'Content of Getting started with Angular2',
+        createdAt: '9/22/16 4:15 PM'
+      },
+    ];
+  }
+}
+```
+
+Creat a new file *src\app\posts\post.model.ts*, it is a model class wrap the Post fields.	
+
+```typescript
+export interface Post {
+  id?: number;
+  title: string;
+  content: string;
+  createdAt?: string;
+  createdBy?: string;
+}
+```
+
+Add `import` in *src\app\posts\posts.component.ts*.
+
+```typescript
+import {Post} from './post.model';
+```
 	
-	<ul>
-		<li><a [routerLink]="['/']">Post List</a></li>
-	</ul>
+Open  *src\app\posts\posts.compoennts.html*.
 
-The content of *footer.component.ts*, unlike other component, in `FooterComponent`, use a inline template string.
+```typescript
+<div class="card">
+  <div class="card-block bg-faded">
+    <div class="row">
+      <div class="col-md-9">
+        <form class="form-inline" (ngSubmit)="search()">
+          <div class="form-group">
+            <input type="text" name="q" class="form-control" [(ngModel)]="q" />
+          </div>
+          <button type="submit" class="btn btn-outline-info">{{'search'}}</button>
+        </form>
+      </div>
+      <div class="col-md-3">
+        <span class="pull-md-right">
+          <a class="btn btn-success" [routerLink]="['/posts', 'new']">new-post</a>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
 
-import { Component } from '@angular/core';
-import { ROUTER_DIRECTIVES } from '@angular/router';
-
-	@Component({
-	  moduleId: module.id,
-	  selector: 'app-footer',
-	  template: '<hr><div>{{copyright}}</div>'
-	})
-	export class FooterComponent {
-	  copyright = 'Copyright 2016 @ Hantsy';
-	}
+<div class="row">
+  <div class="col-md-6" *ngFor="let post of posts ">
+    <div class="card card-block">
+      <h4 class="card-title">{{post.title}}</h4>
+      <h6 class="card-subtitle text-muted">{{post.createdAt|date:'short'}}</h6>
+      <p class="card-text">{{post.content}}</p>
+      <div class="text-md-right">
+        <a [routerLink]="['/posts', 'edit', post.id]">edit</a>
+        <a [routerLink]="['/posts', 'view', post.id]">view</a>
+      </div>
+    </div>
+  </div>
+</div>
+```
 	
-Run the application again, you will see the following screen in the post details view.
-
-![Common layout](https://github.com/hantsy/angular2-sample/wiki/common-layout.png)		
-
-Click the **Post list** link at the top of this page, it will be back to the post list.
+Save all files, when application is reloaded, navigate to [http://localhost:4200/posts](http://localhost:4200/posts), you will see the following screen.	
+	
+![Posts works](https://github.com/hantsy/angular2-sample/wiki/posts-works.png)
 
 ##Summary
 
