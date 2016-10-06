@@ -63,11 +63,11 @@ describe('Component: Posts', () => {
 });
 ```
 
-## Common layout
+## Common page layout
 
 Generally, a page layout could be consist of header, sidebar, content body, and footer section, and only content section are replaced with different content in different views.
 
-In this sample, we will create a simple navbar as header and footer components to demonstrate the page layout.
+In this sample, we will create a simple navbar as header and footer components to demonstrate common page layout.
 
 Modify the `AppComponent` template file *app.component.html*, which act as the template layout for all chidren components.
 
@@ -81,7 +81,7 @@ Modify the `AppComponent` template file *app.component.html*, which act as the t
 </app-footer>
 ```
 
-I will use the same layout in my [Angular 1.5 and ES6 sample](https://github.com/hantsy/angular-es6-sample/).	
+I will try to use the same layout in my [Angular 1.5 and ES6 sample](https://github.com/hantsy/angular-es6-sample/).	
 	
 In the project root folder, install bootstrap and Ng2Bootstrap(the Angular 2 compatible component and directives).	
 	
@@ -89,9 +89,7 @@ In the project root folder, install bootstrap and Ng2Bootstrap(the Angular 2 com
 npm install ng2-bootstrap bootstrap@next --save 
 ``` 
 
-You should includes the bootstrap css file.
-
-Add the bootstrap css path in *angular-cli.json*.
+You should includes the bootstrap css file. Angular CLI leaves some room to extend. Add the bootstrap css path in *angular-cli.json*.
 
 ```javascript
 //...
@@ -102,9 +100,7 @@ Add the bootstrap css path in *angular-cli.json*.
 //...	  
 ```
 
-Follow the [Angular 2 official style guild](), generate navbar and footer components in *app/shared* folder.
-
-Enter *app/shared* folder, execute the following command.
+Follow official [Angular 2 style guild](https://angular.io/docs/ts/latest/guide/style-guide.html), generate navbar and footer components in *app/shared* folder.
 
 ```
 ng g component navbar --flat
@@ -141,10 +137,12 @@ Replace the template content of *navbar.component.html* file.
 </nav>
 ```
 
-Generate footer component.
+In this navbar template, it uses Bootstrap navbar component, and adds some links to different views. We will cover this links in Route section.
+
+Similarly, generates footer component via:
 
 ```
-ng g component footer
+ng g component footer --flat
 ```
 
 Fill the following content in *footer.component.html* file.
@@ -162,18 +160,19 @@ Fill the following content in *footer.component.html* file.
 </footer>
 ```
 
-Angular 2.0 RC5 introduces a new `NgModule` to organize the logic structure. To use them, we have to import thme in `app.module.ts` and declares them in `declarations` of `NgModule` annotation.
+Since Angular 2.0 RC, a new router module is introduced for reorganizing the application logic structure. To use them, we have to import them in `AppModule` and declares them in `declarations` property of `NgModule` annotation.
 
 ```typescript
-
 import {NavbarComponent} from './shared/navbar.component';
 import {FooterComponent} from './shared/footer.component';
 
 @NgModule({
 declarations:[NavbarComponent, FooterComponent]
 })
+export class AppModule{}
+```
 
-A more flexible approach is creating a `SharedModule` for this fragment like components, directives, pipes, etc. and import this module in *app.module.ts*.
+A more flexible approach is creating a `SharedModule` for these component fragments, directives, pipes, etc. 
 
 ```typescript
 mport { NgModule } from '@angular/core';
@@ -201,7 +200,7 @@ import { FooterComponent } from './footer.component';
 export class SharedModule { }
 ```
 
-Import it in *app.module.ts*.
+And import this module in `AppModule`.
 
 ```typescript
 import { SharedModule } from './shared/shared.module';
@@ -219,8 +218,7 @@ import { SharedModule } from './shared/shared.module';
 export class AppModule { }
 ```
 
-When the application is reloaded, you will see the app component is decorated with navbar and footer.
-
+When this application is reloaded, you will see the app component is decorated with navbar and footer.
 
 ## Route
 
@@ -228,13 +226,13 @@ To navigate between pages, you have to define routing rules to make all page ori
 
 Generates some samples components/modules for demonstration.
 
-In the project root folder.
+In the project root folder, generates a home and an about modules.
 
 ```
 ng g module home --routing
 ```
 
-It will generate home component files, and an extra *home.module.ts* and *home-routing.module.ts*.
+It will generate home component files, and two an extra file: *home.module.ts* and *home-routing.module.ts*.
 
 Declares `HomeComponent` in *home.module.ts*.
 
@@ -541,9 +539,17 @@ Open  *src\app\posts\posts.compoennts.html*.
 </div>
 ```
 	
-Save all files, when application is reloaded, navigate to [http://localhost:4200/posts](http://localhost:4200/posts), you will see the following screen.	
+Save all files, when application is reloaded, navigate to [http://localhost:4200/posts](http://localhost:4200/posts), you should see the following screen.	
 	
 ![Posts works](https://github.com/hantsy/angular2-sample/wiki/posts-works.png)
+
+### Component lifecycle hooks
+
+In `PostsComponent`, there is a `ngOnInit` method which is from `OnInit` interface and it will be invoked when the component is initialized. 
+
+Inversely, when the component is being destroyed, there is a hook named `OnDestroy` which has a method `ngOnDestroy` which will be called.
+
+Besides these generic lifecycle hooks, there are some other specific hooks available in Angular 2 for component lifecycle. Please read the official [lifecycle hooks](https://angular.io/docs/ts/latest/guide/lifecycle-hooks.html).
 
 ##Summary
 
