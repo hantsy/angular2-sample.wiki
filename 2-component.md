@@ -102,13 +102,15 @@ You should includes the bootstrap css file. Angular CLI leaves some room to exte
 
 Follow official [Angular 2 style guild](https://angular.io/docs/ts/latest/guide/style-guide.html), generate navbar and footer components in *app/shared* folder.
 
+Enter *app/shared* folder, execute the following command.
+
 ```
 ng g component navbar --flat
 ```
 
 **--flat** tells `ng` command do not create a new folder for the created component.
 
-It generates 4 files for navbar compoent, similar witht the former posts component.
+It generates 4 files for navbar component, similar witht the former posts component.
 
 Replace the template content of *navbar.component.html* file.
 
@@ -334,7 +336,7 @@ import { AboutModule} from './about/about.module';
   ],
 ```
 
-Do not forget add route-outlet directive into *app.compoent.html* file.
+Do not forget add route-outlet directive into *app.component.html* file.
 
 ```html
 <app-navbar></app-navbar>
@@ -450,7 +452,7 @@ Now try to navigate posts and new-post links in navbar, and notice the network t
 
 ## Display post list
 
-Open *src\app\posts\posts.compoennts.ts* file, add posts data in *ngOnInit* method.
+Open *src\app\posts\posts.components.ts* file, add posts data in *ngOnInit* method.
 
 ```typescript
 export class PostsComponent implements OnInit {
@@ -501,7 +503,7 @@ Add `import` in *src\app\posts\posts.component.ts*.
 import {Post} from './post.model';
 ```
 	
-Open  *src\app\posts\posts.compoennts.html*.
+Open  *src\app\posts\posts.components.html*.
 
 ```typescript
 <div class="card">
@@ -543,6 +545,8 @@ Save all files, when application is reloaded, navigate to [http://localhost:4200
 	
 ![Posts works](https://github.com/hantsy/angular2-sample/wiki/posts-works.png)
 
+Try to click the edit and view links in each post card. It should route to the right component view.  
+
 ### Component lifecycle hooks
 
 In `PostsComponent`, there is a `ngOnInit` method which is from `OnInit` interface and it will be invoked when the component is initialized. 
@@ -553,4 +557,4 @@ Besides these generic lifecycle hooks, there are some other specific hooks avail
 
 ##Summary
 
-In this post, we created some compoennts, and create a common layout for the chidren compoennts. Also experienced the new Angular Router and used it to navigate between master view(`PostsComponent`) and details view(`PostDetailsComponent`).
+In this post, we created some components, and create a common layout for the chidren components. Also experienced the new Angular Router and used it to navigate between master view(`PostsComponent`) and details view(`PostDetailsComponent`).
