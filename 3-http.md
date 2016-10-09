@@ -1,8 +1,8 @@
 #Interact with backend APIs
 
-Similar with the serise of [Getting started with Angular 1.5 and ES6](https://github.com/hantsy/angular-es6-sample/wiki), after a glance at Angular2, we will try to fecth data from the real APIs. 
+Similar with the serise of [Getting started with Angular 1.5 and ES6](https://github.com/hantsy/angular-es6-sample/wiki), after a glance at Angular2, we will try to fecth data from the real backend APIs. 
 
-In this Angular2 sample, we still use [sample codes of Java EE 7 and Jarx RESTful APIs](https://github.com/hantsy/angularjs-ee7-sample).
+In this Angular2 sample, we still reuse the [sample codes of Java EE 7 and Jarx RESTful APIs](https://github.com/hantsy/angularjs-ee7-sample) to serve backen RESTful APIs.
 
 There are several variants in the root folder of this repository, we use the **cdi** for our case. Following the [Getting started wiki page](https://github.com/hantsy/angularjs-ee7-sample/wiki/1-create-project-from-maven) to deploy it into a running wildfly server.
 
@@ -16,9 +16,9 @@ Create a folder named *core* under *src/app* if it does exist. And enter *app/co
 ng g service api
 ```
 
-I will create a *api.service.ts* and a *api.service.spec.ts* in this folder.
+It will create an *api.service.ts* and an *api.service.spec.ts* in this folder.
 
-Create a module specific purpose file named *core.module.ts*.
+Create a module specific purpose file named *core.module.ts*, fill the following content.
 
 ```typescript
 import { NgModule } from '@angular/core';
@@ -39,7 +39,7 @@ import { ApiService } from './api.service';
 export class CoreModule { }
 ```
 
-We will use http related features, so imports `HttpModule` from `@angular/http`.
+We will use http related features to interact with backend APIs, so imports `HttpModule` from `@angular/http`.
 
 Import this module into the application root module, `AppModule`.
 
@@ -153,7 +153,11 @@ export class ApiService {
 
 This class is a simple wrapper of Angular 2 built-in `Http` service, but provides hooks to add or remove headers which is useful when we disscuss authentication in further posts.
 
-The get, post, put, delete methods of `Http` return a **RxJS** specific `Observable`. There is a good article from Jaxenter to describe RxJS operators, [Reactive Programming HTTP and Angular 2](
+`@Injectable()` is a property decorator, it means this class is injectable.
+
+In `constructor(private http: Http)`, Angular 2 DI performs magics, `Http` service is injected at runtime and assigned to a *http* reference.
+
+The get, post, put, delete methods of `Http` return a **RxJS** `Observable`. There is a good article from Jaxenter to describe RxJS operators, [Reactive Programming HTTP and Angular 2](
 https://jaxenter.com/reactive-programming-http-and-angular-2-124560.html).
 
 `handleError` is an exception handler, in a real world application, we could gather the errors and send to a logging monitor server to track the application errors. In this case, print the error in console simply.
