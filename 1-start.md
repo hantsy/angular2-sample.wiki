@@ -1,16 +1,18 @@
 # Hello, Angular 2
 
-After couples of beta and 7 RC releases, Angular 2 GA is finally available for production.
+After couples of Betas and 7 RCs, Angular 2 GA is finally available for production.
 
-Angular 2 is a compoenent based frontend framework, and it is completely refactored from Angular 1. You can consider it as a new framework. The Angular official site provide guides to upgrade from Angular 1.
+Angular 2 is a compoenent based frontend framework, and it is completely refactored from Angular 1. You can consider it as a new framework. For those whose have used AngularJS 1.x in projects, Angular team provides official [Upgrade Guide from Angular 1.x](https://angular.io/docs/ts/latest/guide/upgrade.html).
 
-[Angular CLI](https://github.com/angular/angular-cli) provides command tools to create a new project skeleton and generate Angular 2 facilities.
+To kickstart an Angular 2 project, Angular provides [Angular CLI](https://github.com/angular/angular-cli). Angular CLI is a command line tooling to create a new project skeleton and generate Angular 2 facilities thus speed up Angular2 development.
+
+I assume you have basic knowledge of Typescript language and RxJS. In this post, I will not cover the details about these topics.
 
 ## Install Angular CLI
 
-I Assume you have installed the latest NodeJS 6.x.
+I Assume you have installed the latest NodeJS 6.x and the latest NPM 3.x.
 
-Install **Angular CLI** via `npm install` command.
+Install **Angular CLI** in system globally via `npm install` command.
 
 ```
 npm i -g angular-cli
@@ -22,7 +24,7 @@ When it is done, a new command named **ng** should be available in the system pa
 ng --version
 ```
     
-You will see the following info.
+You should see the following info.
 
 ```
 >ng --version
@@ -43,7 +45,7 @@ Here angular2-sample is the project name, after it is done, there is a folder na
  
 This command will try to perform the following tasks.
 
-1. Create a new folder and generate the project skeleton codes from Angular CLI template.
+1. Create a new folder and generate the project skeleton codes from Angular CLI internal template.
 2. Run `npm install` in the background to download all dependencies for Angular CLI tooling and those declared in the *package.json* file for this project.
 
 This progress will take some seconds or minutes. Please be patient and have a coffee break to wait for a while.
@@ -56,20 +58,21 @@ cd angular2-sample
     
 You will see the following structure in the project root folder.
 
-![1-hello-tree.png](https://github.com/hantsy/angular2-sample/wiki/1-hello.png)
+![1-hello-tree.png](https://github.com/hantsy/angular2-sample/wiki/1-hello-tree.png)
     
-**karma** and **protractor** is the configuration files for unit tesing and end to end testing.
+**karma** and **protractor** is configuration files for unit tesing and end to end testing.
 
-**dist** folder will contain the build result.
+**dist** folder will contain the final build result.
 
-**node_modules** includes the downloaded NPM dependencies defined in the **package.json** file.
+**node_modules** includes the downloaded NPM dependencies defined in **package.json** and Angular CLI internally.
 
-**src** includes the source codes of this project, all our development codes will be placed into this folder.
+**src** holds the source codes of this project, all our development codes will be placed into this folder.
 
 **e2e** includes the end to end testing codes for this project.
 
 **tslint** is the Typescript grammar checking configuration.
 
+You can run `ng help` to get all available commands and command options. 
  
 ## Run the project
 
@@ -133,16 +136,12 @@ In the template file, add input field `greeting`.
 Hello, {{greeting}}
 ```
 
-Save these files, the application should be reloaded if it is running. Try to type some text in the input box, the text below this input will be updated automaticially.
-
-![hello-angular2](https://github.com/hantsy/angular2-sample/wiki/hello-angular2.png)
-
-Awesome, it works.
+Save these files, the application should be reloaded if it is running. Try to type some text in the input box, the text below this input box will be updated automaticially.
 
 Beside Angular CLI, alternatively, Angular team provides some repositories to start an Angular 2 project quickly. 
 
 1. The official [quickstart](https://github.com/angular/quickstart) is available for [the official quickstart tutorial](https://angular.io/docs/ts/latest/quickstart.html), and provides the essential resource of starting a new Angular 2 project.
 2. The official [Angular2 seed](https://github.com/angular/angular2-seed) provides the simplest project skeleton, and it supports webpack and systemjs.    
 
-Use `git clone` command line to clone them into your local disk and start your new project.
+In this post, we have learned how to create a new project via `ng new` command, and how to run this project via `ng serve`. In the next post, we will write some real codes.
 

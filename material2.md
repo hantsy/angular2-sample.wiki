@@ -1,5 +1,9 @@
 #Material2
 
+There are several projects to adopt Google Material Design into Angular 2.
+
+* 
+
 There is a official Angular 2 subproject to implements Material Design concept. 
 
 More details, go to [Angular Material 2 project](https://github.com/angular/material2). 

@@ -349,6 +349,6 @@ Then navigate to [http://localhost:4200](http://localhost:4200). You should see 
 	
 ![Posts works](https://github.com/hantsy/angular2-sample/wiki/fetch-data.png)
 
-## Smaple codes
+## Source codes
 
 Grab the [sample codes](https://github.com/hantsy/angular2-sample) from Github.
