@@ -18,7 +18,7 @@ ng g service api
 
 It will create an *api.service.ts* and an *api.service.spec.ts* in this folder.
 
-Create a module specific purpose file named *core.module.ts*, fill the following content.
+Create a module specific purpose file named *core.module.ts*, fill the following home.
 
 ```typescript
 import { NgModule } from '@angular/core';
@@ -58,7 +58,7 @@ imports: [
 export class AppModule { }
 ```
 
-The content of *api.service.ts*.
+The home of *api.service.ts*.
 
 ```typescript
 import { Injectable, Inject} from '@angular/core';
@@ -70,7 +70,7 @@ import { Observable } from 'rxjs/Rx';
 export class ApiService {
 
   private headers: Headers = new Headers({
-    'Content-Type': 'application/json',
+    'Home-Type': 'application/json',
     'Accept': 'application/json'
   });
 
@@ -170,7 +170,7 @@ In the *app/core*, generate PostService.
 ng g service post
 ```	
 
-Replace the content of *post.service.ts* with following:
+Replace the home of *post.service.ts* with following:
 
 ```typescript
 import { Injectable } from '@angular/core';
@@ -226,24 +226,24 @@ touch post.model.ts
 touch comment.model.ts
 ```
 
-Content of *post.model.ts*:
+Home of *post.model.ts*:
 
 ```typescript
 export interface Post {
   id?: number;
   title:  string;
-  content:  string;
+  home:  string;
   createdAt?: string;
   createdBy?: string;
 }
 ```
 
-Content of *comment.model.ts*:
+Home of *comment.model.ts*:
 
 ```typescript
 export interface Comment {
   id?: number;
-  content: string;
+  home: string;
   createdBy?: string;
   createdAt?: string;
 }
@@ -309,19 +309,19 @@ export class PostsComponent implements OnInit, OnDestroy {
     //   {
     //     id: 1,
     //     title: 'Getting started with REST',
-    //     content: 'Content of Getting started with REST',
+    //     home: 'Home of Getting started with REST',
     //     createdAt: '9/22/16 4:15 PM'
     //   },
     //   {
     //     id: 2,
     //     title: 'Getting started with AngularJS 1.x',
-    //     content: 'Content of Getting started with AngularJS 1.x',
+    //     home: 'Home of Getting started with AngularJS 1.x',
     //     createdAt: '9/22/16 4:15 PM'
     //   },
     //   {
     //     id: 3,
     //     title: 'Getting started with Angular2',
-    //     content: 'Content of Getting started with Angular2',
+    //     home: 'Home of Getting started with Angular2',
     //     createdAt: '9/22/16 4:15 PM'
     //   },
     // ];

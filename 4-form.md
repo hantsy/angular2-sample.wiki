@@ -21,7 +21,7 @@ import { PostService } from '../core/post.service';
   styleUrls: ['./new-post.component.css']
 })
 export class NewPostComponent implements OnInit, OnDestroy {
-  data = { title: '', content: '' };
+  data = { title: '', home: '' };
   sub: Subscription;
 
   constructor(private postService: PostService, private router: Router) { }
@@ -47,9 +47,9 @@ export class NewPostComponent implements OnInit, OnDestroy {
 }
 ```
 
-In the constructor method, it injects `PostService` and `Router`. In `save` method, it calls `PostService.save()` to save post and then navigate to *posts* home.
+In the constructor method, it injects `PostService` and `Router`. In `save` method, it calls `PostService.save()` to save post and then navigate to *posts* admin.
 
-Add the following content into *new-post.component.html* file.
+Add the following home into *new-post.component.html* file.
 
 ```html
 <div class="card">
@@ -69,14 +69,14 @@ Add the following content into *new-post.component.html* file.
         </div>
       </div>
 
-      <div class="form-group" [class.has-danger]="content.invalid && !content.pristine">
-        <label class="form-control-label" for="content">{{'content'}} *</label>
-        <textarea class="form-control" #content="ngModel" type="content" name="content" id="content" [(ngModel)]="data.content" rows="8" required
+      <div class="form-group" [class.has-danger]="home.invalid && !home.pristine">
+        <label class="form-control-label" for="home">{{'home'}} *</label>
+        <textarea class="form-control" #home="ngModel" type="home" name="home" id="home" [(ngModel)]="data.home" rows="8" required
           minlength="10">
         </textarea>
-        <div class="form-control-feedback" *ngIf="content.invalid && !content.pristine">
-          <p *ngIf="content.errors.required">Post Content is required</p>
-          <p *ngIf="content.errors.minlength">At least 10 chars</p>
+        <div class="form-control-feedback" *ngIf="home.invalid && !home.pristine">
+          <p *ngIf="home.errors.required">Post Home is required</p>
+          <p *ngIf="home.errors.minlength">At least 10 chars</p>
         </div>
       </div>
 
@@ -139,14 +139,14 @@ import { PostService } from '../core/post.service';
   styleUrls: ['./edit-post.component.css']
 })
 export class EditPostComponent implements OnInit, OnDestroy {
-  data: Post = { title: '', content: '' };
+  data: Post = { title: '', home: '' };
   sub: Subscription;
   id: number;
 
   constructor(private postService: PostService, private router: Router, private route: ActivatedRoute) { }
 
   save() {
-    let _body = { title: this.data.title, content: this.data.content };
+    let _body = { title: this.data.title, home: this.data.home };
 
     this.postService
       .updatePost(this.id, _body)
@@ -191,14 +191,14 @@ It is very similar with new-post component, except we fetch the initial post dat
         </div>
       </div>
 
-      <div class="form-group" [class.has-danger]="content.invalid && !content.pristine">
-        <label class="form-control-label" for="content">{{'content'}} *</label>
-        <textarea class="form-control" #content="ngModel" type="content" name="content" id="content" [(ngModel)]="data.content" rows="8" required
+      <div class="form-group" [class.has-danger]="home.invalid && !home.pristine">
+        <label class="form-control-label" for="home">{{'home'}} *</label>
+        <textarea class="form-control" #home="ngModel" type="home" name="home" id="home" [(ngModel)]="data.home" rows="8" required
           minlength="10">
         </textarea>
-        <div class="form-control-feedback" *ngIf="content.invalid && !content.pristine">
-          <p *ngIf="content.errors.required">Post Content is required</p>
-          <p *ngIf="content.errors.minlength">At least 10 chars</p>
+        <div class="form-control-feedback" *ngIf="home.invalid && !home.pristine">
+          <p *ngIf="home.errors.required">Post Home is required</p>
+          <p *ngIf="home.errors.minlength">At least 10 chars</p>
         </div>
       </div>
 

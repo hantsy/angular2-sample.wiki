@@ -25,7 +25,7 @@ create src\app\posts\posts.component.ts
 
 By default, it will create a new folder under *src\app* folder, named *posts*. And the newly created component will be generated into the *posts* folder.
 
-Have a look at the content of *posts.component.ts* file. 
+Have a look at the home of *posts.component.ts* file. 
 
 ```typescript
 import { Component, OnInit } from '@angular/core';
@@ -65,7 +65,7 @@ describe('Component: Posts', () => {
 
 ## Common page layout
 
-Generally, a page layout could be consist of header, sidebar, content body, and footer section, and only content section are replaced with different content in different views.
+Generally, a page layout could be consist of header, sidebar, home body, and footer section, and only home section are replaced with different home in different views.
 
 In this sample, we will create a simple navbar as header and footer components to demonstrate common page layout.
 
@@ -112,18 +112,18 @@ ng g component navbar --flat
 
 It generates 4 files for navbar component, similar witht the former posts component.
 
-Replace the template content of *navbar.component.html* file.
+Replace the template home of *navbar.component.html* file.
 
 ```html
 <nav class="navbar navbar-fixed-top navbar-light bg-faded">
   <div class="container">
-    <a class="navbar-brand" [routerLink]="['/home']" ><i class="fa fa-home"></i>ANGULAR2 SAMPLE</a>
+    <a class="navbar-brand" [routerLink]="['/admin']" ><i class="fa fa-admin"></i>ANGULAR2 SAMPLE</a>
     <button class="navbar-toggler hidden-sm-up" type="button" data-toggle="collapse" data-target="#exCollapsingNavbar" aria-controls="exCollapsingNavbar2"
       aria-expanded="false" aria-label="Toggle navigation">
     &#9776;
   </button>
 
-    <!-- Collect the nav links, forms, and other content for toggling -->
+    <!-- Collect the nav links, forms, and other home for toggling -->
 
     <div class="collapse navbar-toggleable-xs" id="exCollapsingNavbar">
       <ul class="nav navbar-nav">
@@ -147,7 +147,7 @@ Similarly, generates footer component via:
 ng g component footer --flat
 ```
 
-Fill the following content in *footer.component.html* file.
+Fill the following home in *footer.component.html* file.
 
 ```html
 <footer class="bg-faded" style="background-color: #e3f2fd;">
@@ -228,41 +228,41 @@ To navigate between pages, you have to define routing rules to make all page ori
 
 Generates some samples components/modules for demonstration.
 
-In the project root folder, generates a home and an about modules.
+In the project root folder, generates a admin and an about modules.
 
 ```
-ng g module home --routing
+ng g module admin --routing
 ```
 
-It will generate home component files, and two an extra file: *home.module.ts* and *home-routing.module.ts*.
+It will generate admin component files, and two an extra file: *admin.module.ts* and *admin-routing.module.ts*.
 
-Declares `HomeComponent` in *home.module.ts*.
+Declares `AdminComponent` in *admin.module.ts*.
 
 ```typescript
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HomeRoutingModule } from './home-routing.module';
-import { HomeComponent } from './home.component';
+import { AdminRoutingModule } from './admin-routing.module';
+import { AdminComponent } from './admin.component';
 
 @NgModule({
   imports: [
     CommonModule,
-    HomeRoutingModule
+    AdminRoutingModule
   ],
-  declarations: [HomeComponent]
+  declarations: [AdminComponent]
 })
-export class HomeModule { }
+export class AdminModule { }
 ```
 
-In `home.module.ts` file, it imports another module file, *home-routing.module.ts*.
+In `admin.module.ts` file, it imports another module file, *admin-routing.module.ts*.
 
 ```javascript
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { HomeComponent } from './home.component';
+import { AdminComponent } from './admin.component';
 
 const routes: Routes = [
-  { path: 'home', component: HomeComponent }
+  { path: 'admin', component: AdminComponent }
 ];
 
 @NgModule({
@@ -270,7 +270,7 @@ const routes: Routes = [
   exports: [RouterModule],
   providers: []
 })
-export class HomeRoutingModule { }
+export class AdminRoutingModule { }
 ```
 
 The *routes* defines the routing rules for this module, and we also wrap this definition in to a standard Angular 2 `NgModule`.
@@ -281,7 +281,7 @@ Create another sample module, named about.
 ng g module about --routing
 ```
 
-The content of *about.module.ts*:
+The home of *about.module.ts*:
  
 ```typescript
 import { NgModule } from '@angular/core';
@@ -299,7 +299,7 @@ import { AboutComponent } from './about.component';
 export class AboutModule { }
 ```
 
-The content of *about-routing.module.ts*:
+The home of *about-routing.module.ts*:
 
 ```typescript
 import { NgModule } from '@angular/core';
@@ -319,19 +319,19 @@ const routes: Routes = [
 export class AboutRoutingModule { }
 ```
 
-We have added home and about link in navbar. Two directives are used: `routerLink` and `routerLinkActive`. `routerLink` will process the target route and `routerLinkActive` will toggle css class when the link is active or not.
+We have added admin and about link in navbar. Two directives are used: `routerLink` and `routerLinkActive`. `routerLink` will process the target route and `routerLinkActive` will toggle css class when the link is active or not.
 
 Import these modules into *app.module.ts*.
 
 ```typescript
-import { HomeModule } from './home/home.module';
+import { AdminModule } from './admin/admin.module';
 import { AboutModule} from './about/about.module';
 
 @NgModule({
 	//...
   imports: [
 	//...
-    HomeModule,
+    AdminModule,
     AboutModule
   ],
 ```
@@ -357,7 +357,7 @@ Add css to adjust the default layout, add the following into *styles.css*.
 }
 ```
 
-Now run this application again, you could navigate between home and about via links in navbar.
+Now run this application again, you could navigate between admin and about via links in navbar.
 
 ### Loading module lazily
 
@@ -414,8 +414,8 @@ import { EditPostComponent } from './edit-post.component';
 import { PostDetailsComponent } from './post-details.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'home' },
-  { path: 'home', component: PostsComponent },
+  { path: '', redirectTo: 'admin' },
+  { path: 'admin', component: PostsComponent },
   { path: 'new', component: NewPostComponent },
   { path: 'edit/:id', component: EditPostComponent },
   { path: 'view/:id', component: PostDetailsComponent },
@@ -433,12 +433,12 @@ In `app-routing.module.ts` file, add:
 
 ```typescript
 const routes: Routes = [
-  { path: '', redirectTo: '/home', pathMatch: 'full' }
+  { path: '', redirectTo: '/admin', pathMatch: 'full' }
   { path: 'posts', loadChildren: 'app/posts/posts.module#PostsModule' },
 ];
 ```
 
-The first routing defines an empty **path** property, it means this is the default path of this application. It will redirectTo */home*(the path of HomeComponent).
+The first routing defines an empty **path** property, it means this is the default path of this application. It will redirectTo */admin*(the path of AdminComponent).
 
 The second routing rule uses the lazy way to load *PostsModule* when navigates */posts* prefix urls. At runtime, it will append */posts* as prefix to all urls defined in the *posts-routing.module.ts* file.
 
@@ -465,19 +465,19 @@ export class PostsComponent implements OnInit {
       {
         id: 1,
         title: 'Getting started with REST',
-        content: 'Content of Getting started with REST',
+        home: 'Home of Getting started with REST',
         createdAt: '9/22/16 4:15 PM'
       },
       {
         id: 2,
         title: 'Getting started with AngularJS 1.x',
-        content: 'Content of Getting started with AngularJS 1.x',
+        home: 'Home of Getting started with AngularJS 1.x',
         createdAt: '9/22/16 4:15 PM'
       },
       {
         id: 3,
         title: 'Getting started with Angular2',
-        content: 'Content of Getting started with Angular2',
+        home: 'Home of Getting started with Angular2',
         createdAt: '9/22/16 4:15 PM'
       },
     ];
@@ -491,7 +491,7 @@ Creat a new file *src\app\posts\post.model.ts*, it is a model class wrap the Pos
 export interface Post {
   id?: number;
   title: string;
-  content: string;
+  home: string;
   createdAt?: string;
   createdBy?: string;
 }
@@ -531,7 +531,7 @@ Open  *src\app\posts\posts.components.html*.
     <div class="card card-block">
       <h4 class="card-title">{{post.title}}</h4>
       <h6 class="card-subtitle text-muted">{{post.createdAt|date:'short'}}</h6>
-      <p class="card-text">{{post.content}}</p>
+      <p class="card-text">{{post.home}}</p>
       <div class="text-md-right">
         <a [routerLink]="['/posts', 'edit', post.id]">edit</a>
         <a [routerLink]="['/posts', 'view', post.id]">view</a>
