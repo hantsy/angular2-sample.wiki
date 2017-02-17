@@ -10,12 +10,12 @@ I assume you have basic knowledge of Typescript language and RxJS. In this post,
 
 ## Install Angular CLI
 
-I Assume you have installed the latest NodeJS 6.x and the latest NPM 3.x.
+I assume you have installed the latest NodeJS 7.x and the latest NPM 3.x or above.
 
-Install **Angular CLI** in system globally via `npm install` command.
+Install **Angular CLI** in system globally via `npm install` command. Angular CLI 1.0.0-beta.28.3 or later, the package name(`angular-cli`) was renamed to `@angular/cli`.
 
 ```
-npm i -g angular-cli
+npm i -g @angular/cli
 ```    
     
 When it is done, a new command named **ng** should be available in the system path. Under windows system, open a new terminal and verify it.
@@ -24,13 +24,29 @@ When it is done, a new command named **ng** should be available in the system pa
 ng --version
 ```
     
-You should see the following info.
+You should see the output info similar the following.
 
 ```
->ng --version
-angular-cli: 1.0.0-beta.14
-node: 6.5.0
-os: win32 x64
+>$ ng --version                                                               
+                                                                             
+                             _                           _  _                
+  __ _  _ __    __ _  _   _ | |  __ _  _ __         ___ | |(_)               
+ / _` || '_ \  / _` || | | || | / _` || '__|_____  / __|| || |               
+| (_| || | | || (_| || |_| || || (_| || |  |_____|| (__ | || |               
+ \__,_||_| |_| \__, | \__,_||_| \__,_||_|          \___||_||_|               
+               |___/                                                         
+@angular/cli: 1.0.0-beta.32.3                                                
+node: 7.5.0                                                                  
+os: win32 x64                                                                
+@angular/common: 2.2.1                                                       
+@angular/compiler: 2.2.1                                                     
+@angular/compiler-cli: 2.2.1                                                 
+@angular/core: 2.2.1                                                         
+@angular/forms: 2.2.1                                                        
+@angular/http: 2.2.1                                                         
+@angular/platform-browser: 2.2.1                                             
+@angular/platform-browser-dynamic: 2.2.1                                     
+@angular/platform-server: 2.2.1  
 ```
     
 ## Create a new project
@@ -49,6 +65,8 @@ This command will try to perform the following tasks.
 2. Run `npm install` in the background to download all dependencies for Angular CLI tooling and those declared in the *package.json* file for this project.
 
 This progress will take some seconds or minutes. Please be patient and have a coffee break to wait for a while.
+
+*Alternatively, you can create a new folder(eg. angular2-sample), and enter this folder and use `ng init` to initialize the project skeleton files*.
 
 Enter the new project was just created.
 
