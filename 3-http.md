@@ -2,15 +2,15 @@
 
 Similar with the serise of [Getting started with Angular 1.5 and ES6](https://github.com/hantsy/angular-es6-sample/wiki), after a glance at Angular2, we will try to fecth data from the real backend APIs. 
 
-In this Angular2 sample, we still reuse the [sample codes of Java EE 7 and Jarx RESTful APIs](https://github.com/hantsy/angularjs-ee7-sample) to serve backen RESTful APIs.
+In this Angular2 sample, we still reuse the sample codes of [Java EE 7 and Jarx RESTful APIs](https://github.com/hantsy/angularjs-ee7-sample) to serve backen RESTful APIs.
 
 There are several variants in the root folder of this repository, we use the **cdi** for our case. Following the [Getting started wiki page](https://github.com/hantsy/angularjs-ee7-sample/wiki/1-create-project-from-maven) to deploy it into a running wildfly server.
 
 ## Create a common API service
 
-Following the Angular2 Style Guide, we can create a `CoreModule` to share the service like singleton class to the application scope. 
+Following the [Angular2 Style Guide](https://angular.io/docs/ts/latest/guide/style-guide.html), we create a `CoreModule` to share the service like singleton class to the application scope. 
 
-Create a folder named *core* under *src/app* if it does exist. And enter *app/core*, generate the a `Api` service.
+Create a folder named *core* under *src/app* if it does not exist. And enter *app/core*, use `ng` to generate the a service naned `Api`.
 
 ```
 ng g service api
@@ -58,7 +58,7 @@ imports: [
 export class AppModule { }
 ```
 
-The home of *api.service.ts*.
+The complete code of *api.service.ts*.
 
 ```typescript
 import { Injectable, Inject} from '@angular/core';
@@ -70,7 +70,7 @@ import { Observable } from 'rxjs/Rx';
 export class ApiService {
 
   private headers: Headers = new Headers({
-    'Home-Type': 'application/json',
+    'Content-Type': 'application/json',
     'Accept': 'application/json'
   });
 
@@ -157,14 +157,14 @@ This class is a simple wrapper of Angular 2 built-in `Http` service, but provide
 
 In `constructor(private http: Http)`, Angular 2 DI performs magics, `Http` service is injected at runtime and assigned to a *http* reference.
 
-The get, post, put, delete methods of `Http` return a **RxJS** `Observable`. There is a good article from Jaxenter to describe RxJS operators, [Reactive Programming HTTP and Angular 2](
+The **get**, **post**, **put**, **delete** methods of `Http` return a **RxJS** `Observable`. There is a good article from Jaxenter to describe RxJS operators, [Reactive Programming HTTP and Angular 2](
 https://jaxenter.com/reactive-programming-http-and-angular-2-124560.html).
 
 `handleError` is an exception handler, in a real world application, we could gather the errors and send to a logging monitor server to track the application errors. In this case, print the error in console simply.
 
 ## Create PostService
 
-In the *app/core*, generate PostService.
+In the *app/core*, generate `PostService`.
 
 ```typescript
 ng g service post
@@ -226,24 +226,24 @@ touch post.model.ts
 touch comment.model.ts
 ```
 
-Home of *post.model.ts*:
+Content of *post.model.ts*:
 
 ```typescript
 export interface Post {
   id?: number;
   title:  string;
-  home:  string;
+  content:  string;
   createdAt?: string;
   createdBy?: string;
 }
 ```
 
-Home of *comment.model.ts*:
+Content of *comment.model.ts*:
 
 ```typescript
 export interface Comment {
   id?: number;
-  home: string;
+  content: string;
   createdBy?: string;
   createdAt?: string;
 }
@@ -335,14 +335,14 @@ export class PostsComponent implements OnInit, OnDestroy {
 }
 ```
 
-In `constructor` method, `PostService` is injected, and in `ngOnInit`, it tries to subscribe `PostService.getPost` and fecthes the posts data.
+In `constructor` method, `PostService` is injected, and in `ngOnInit`, it subscribes `PostService.getPost` and fecthes the posts data.
 
 Here we use a reference to the subscription, and in `ngOnDestroy`, call `sub.unsubscribe` to release the resources.
 
 Now start the application:
 
 ```typescript
-npm start
+npm run start
 ```
 
 Then navigate to [http://localhost:4200](http://localhost:4200). You should see the real data from backend APIs.
