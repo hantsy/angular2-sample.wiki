@@ -1,81 +1,65 @@
-#Material2
+# Angular Material2
 
-There are several projects to adopt Google Material Design into Angular 2.
+Material Design is the new desgin language brought by Google, and it becomes more and more popular in these years. There is an official subproject under Angular to implement Material Design specification. 
 
-* 
+For more details, go to [Angular Material 2 project](https://github.com/angular/material2). 
 
-There is a official Angular 2 subproject to implements Material Design concept. 
+## Install Angular Material 2
 
-More details, go to [Angular Material 2 project](https://github.com/angular/material2). 
+Firstly create a project via `ng` command.
 
-## Install Material 2 components
+```
+ng new ng2-hello-material
+```
 
-Open command line window, switch to the root of the project. Type the following command to install three Material 2 components:button, card, core. *core* is a base library.
+Then install Angular Material via `npm`.
 
-	npm install -S @angular2-material/button @angular2-material/card @angular2-material/core 
-	
-Unlike the AngularJS 1.x material directives which only includes one javascript will be added, Material 2 provides small fine-grained npm pakcages for every components.
+```
+npm install --save @angular/material
+```
 
-Check the complete [component package list](https://www.npmjs.com/%7Eangular2-material](https://www.npmjs.com/%7Eangular2-material) currently available in the official NPMJS registry, and install the required components into your project.
+At the moment when I wrote this post, this project is still in progress, check the [Github page](https://github.com/angular/material2) to get the available components.
 
-## Add material 2 components to angular-cli-build.js
 
-Open *angular-cli-build.js*, add **'@angular2-material/\*\*/\*'** at the end of *vendorNpmFiles*. Finally the file content looks like.
+## Import Angular Material NgModule
 
-	var Angular2App = require('angular-cli/lib/broccoli/angular2-app');
+Open *src/app/app.module.ts* file, import Angular Material 2 module.
 
-	module.exports = function(defaults) {
-		return new Angular2App(defaults, {
-			vendorNpmFiles: [
-				'systemjs/dist/system-polyfills.js',
-				'systemjs/dist/system.src.js',
-				'zone.js/dist/**/*.+(js|js.map)',
-				'es6-shim/es6-shim.js',
-				'reflect-metadata/**/*.+(ts|js|js.map)',
-				'rxjs/**/*.+(js|js.map)',
-				'@angular/**/*.+(js|js.map)',
-				'@angular2-material/**/*'
-			]
-		});
-	};
-	
-## Configure SystemJS
+```typescript
+import { MaterialModule } from '@angular/material';
+// other imports 
+@NgModule({
+  imports: [MaterialModule],
+  ...
+})
+export class AppModule { }
+```
 
-Configure material 2 modules in the systemjs config file, and let SystemJS find and load them correctly.
+Optionally if you use some gesture based components(md-slide-toggle, md-slider, mdTooltip), you need to install extra dependency: **HammerJS**.
 
-	/***********************************************************************************************
-	 * User Configuration.
-	 **********************************************************************************************/
-	/** Map relative paths to URLs. */
-	const map: any = {
-	  '@angular2-material': 'vendor/@angular2-material'
-	};
+```
+npm install --save hammerjs
+```
 
-	/** User packages configuration. */
-	const packages: any = {
-	};
+Then import it in *src/app/app.module.ts*.
 
-	// put the names of any of your Material components here
-	const materialPkgs: string[] = [
-	  'core',
-	  'button',
-	  'card',
-	  'toolbar',
-	  'icon',
-	  'list',
-	  'tabs',
-	  'input',
-	  'radio',
-	  'checkbox',
-	  'grid-list',
-	  'progress-bar',
-	  'progress-circle',
-	  'sidenav',
-	  'slide-toggle'
-	];
+```
+import 'hammerjs';
+```
 
-	materialPkgs.forEach((pkg) => {
-	  packages[`@angular2-material/${pkg}`] = { main: `${pkg}.js` };
-	});
+If you want to Material Icon with **md-icon**(which supports svg icons or font icons), add the following in the *index.html*.
 
-Now Material 2 is ready for the project, and you can import the modules and use them now.	
+```html
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+```
+Or import this css resource in your *style.css* file.
+
+```
+@import '~https://fonts.googleapis.com/icon?family=Material+Icons'
+```
+
+
+Beside the official Material support, there are some third party projects.
+
+* [angular2-mdl](http://mseemann.io/angular2-mdl/)
+* [ng2-mdl](https://github.com/sabbirrahman/ng2-mdl)
