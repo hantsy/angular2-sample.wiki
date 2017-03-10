@@ -2,7 +2,7 @@
 
 In [the first post](https://github.com/hantsy/angular2-sample/wiki/1-start), we used Angular CLI to generate the project skeleton, and used `ng serve` to run this application on Angular CLI built-in webpack dev server.
 
-Now we could add more components, Angular CLI provides `ng generate` to create a component quickly. Follow what we have done in [Getting started with Angular 1.5 and ES6](https://github.com/hantsy/angular-es6-sample/wiki), we will create a simple blog application.
+Now we wil add more components, Angular CLI provides `ng generate` to create a component quickly. Follow the steps that we have done in [Getting started with Angular 1.5 and ES6](https://github.com/hantsy/angular-es6-sample/wiki), we will create a simple blog application.
 
 You can get [source codes from Github](https://github.com/hantsy/angular2-sample).
 
@@ -231,6 +231,7 @@ Generates some samples components/modules for demonstration.
 In the project root folder, generates a admin and an about modules.
 
 ```
+ng g component admin
 ng g module admin --routing
 ```
 
@@ -275,9 +276,10 @@ export class AdminRoutingModule { }
 
 The *routes* defines the routing rules for this module, and we also wrap this definition in to a standard Angular 2 `NgModule`.
 
-Create another sample module, named about.
+Create another sample module, named `about`.
 
 ```
+ng g component about
 ng g module about --routing
 ```
 
@@ -555,6 +557,6 @@ Inversely, when the component is being destroyed, there is a hook named `OnDestr
 
 Besides these generic lifecycle hooks, there are some other specific hooks available in Angular 2 for component lifecycle. Please read the official [lifecycle hooks](https://angular.io/docs/ts/latest/guide/lifecycle-hooks.html).
 
-##Summary
+## Summary
 
 In this post, we created some components, and create a common layout for the chidren components. Also experienced the new Angular Router and used it to navigate between master view(`PostsComponent`) and details view(`PostDetailsComponent`).
