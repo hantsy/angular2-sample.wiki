@@ -6,13 +6,18 @@ Angular 2 is a compoenent based frontend framework, and it is completely refacto
 
 To kickstart an Angular 2 project, Angular provides [Angular CLI](https://github.com/angular/angular-cli). Angular CLI is a command line tooling to create a new project skeleton and generate Angular 2 facilities thus speed up Angular2 development.
 
-I assume you have basic knowledge of Typescript language and RxJS. In this post, I will not cover the details about these topics.
+In order to get started with Angular 2, you could have to learn the basic knowledge of Typescript language and RxJS. 
+
+* [Typescript](http://typescriptlang.org/)
+* [RxJS](http://reactivex.io/rxjs/)
 
 ## Install Angular CLI
 
 I assume you have installed the latest NodeJS 7.x and the latest NPM 3.x or above.
 
-Install **Angular CLI** in system globally via `npm install` command. Angular CLI 1.0.0-beta.28.3 or later, the package name(`angular-cli`) was renamed to `@angular/cli`.
+Install **Angular CLI** in system globally via `npm install` command. 
+
+**Note: Angular CLI 1.0.0-beta.28.3 or later, the package name(`angular-cli`) was renamed to `@angular/cli`.**
 
 ```
 npm i -g @angular/cli
@@ -99,6 +104,12 @@ Execute the following command to run this project.
 ```
 ng serve
 ```
+
+or 
+
+```
+npm run start
+```
 	
 NOTE: Under Windows system, if you see some errors in the terminal when run this command, try to switch to **Administrator** role and run again.
    
@@ -156,7 +167,7 @@ Hello, {{greeting}}
 
 Save these files, the application should be reloaded if it is running. Try to type some text in the input box, the text below this input box will be updated automaticially.
 
-Beside Angular CLI, alternatively, Angular team provides some repositories to start an Angular 2 project quickly. 
+Alternatively, Angular team provides some repositories to start an Angular 2 project quickly. 
 
 1. The official [quickstart](https://github.com/angular/quickstart) is available for [the official quickstart tutorial](https://angular.io/docs/ts/latest/quickstart.html), and provides the essential resource of starting a new Angular 2 project.
 2. The official [Angular2 seed](https://github.com/angular/angular2-seed) provides the simplest project skeleton, and it supports webpack and systemjs.    
