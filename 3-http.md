@@ -2,7 +2,7 @@
 
 Similar with the serise of [Getting started with Angular 1.5 and ES6](https://github.com/hantsy/angular-es6-sample/wiki), after a glance at Angular2, we will try to fecth data from the real backend APIs. 
 
-In this Angular2 sample, we still reuse the sample codes of [Java EE 7 and Jarx RESTful APIs](https://github.com/hantsy/angularjs-ee7-sample) to serve backen RESTful APIs.
+In this Angular2 sample, we still reuse the sample codes of [Java EE 7 and Jaxrs RESTful APIs](https://github.com/hantsy/angularjs-ee7-sample) to serve backen RESTful APIs.
 
 There are several variants in the root folder of this repository, we use the **cdi** for our case. Following the [Getting started wiki page](https://github.com/hantsy/angularjs-ee7-sample/wiki/1-create-project-from-maven) to deploy it into a running wildfly server.
 

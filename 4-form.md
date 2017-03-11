@@ -47,9 +47,9 @@ export class NewPostComponent implements OnInit, OnDestroy {
 }
 ```
 
-In the constructor method, it injects `PostService` and `Router`. In `save` method, it calls `PostService.save()` to save post and then navigate to *posts* admin.
+In the constructor method, it injects `PostService` and `Router`. In `save` method, it calls `PostService.save()` to save post and then navigate to *posts* list page.
 
-Add the following home into *new-post.component.html* file.
+Add the following content into *new-post.component.html* file.
 
 ```html
 <div class="card">
@@ -91,9 +91,9 @@ Add the following home into *new-post.component.html* file.
 </div>
 ```
 
-`#f` is a reference of NgForm directive, `(ngSubmit)` defines an output event handler. `[(ngModel)]` is the two-way binding property, it is default binding approach in Angular 1. 
+`#f` is a reference of NgForm directive, `(ngSubmit)` defines an output event handler. `[(ngModel)]` is the two-way binding property, it is default binding approach in AngularJS 1.x. 
 
-Similar with Angular, there are some status can be use for describing the status of form and form fields. such as *valid* and *invalid*, *dirty* and *pristine*, an form has extra *pending* and *submitted* status.
+Similar with AngularJS 1.x, there are some status value can be use for describing the status of form and form fields. such as *valid* and *invalid*, *dirty* and *pristine*, an form has extra *pending* and *submitted* status.
 
 `[class.has-danger]` is an attribute directive to toggle CSS class. `*ngIf` is a structure directive, it will add or remove the hosted node according to the evalutated result of the applied expression. 
 
