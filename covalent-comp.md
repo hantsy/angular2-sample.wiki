@@ -133,6 +133,11 @@ In other UI based module, import this shared module. eg. In the `home.module.ts`
 })
 export class HomeModule { }
 ```
+## Sample codes 
+
+The sample codes is hosted on my Github.com account.
+
+https://github.com/hantsy/angular2-material-sample
 
 ## References:
 
