@@ -148,5 +148,4 @@ Beside the official Material support, there are some third party projects.
 
 ## References:
 * [Angular Material Getting Started Guide](https://material.angular.io/guide/getting-started)
-* [Teradata Covalent UI](https://github.com/Teradata/covalent)
 * [Debug with  VSCode and Chrome](https://github.com/Teradata/covalent/wiki/Debugging-with-VS-Code-with-Chrome)
