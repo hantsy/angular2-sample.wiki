@@ -6,7 +6,7 @@ Welcome to the angular2-sample wiki!
 * [Getting started](https://github.com/hantsy/angular2-sample/wiki/2-component)
 * [Interact with backend APIs](https://github.com/hantsy/angular2-sample/wiki/3-http) 
 * [Handles form submission](https://github.com/hantsy/angular2-sample/wiki/4-form)
-* [Jwt token based Authentication](https://github.com/hantsy/angular2-sample/wiki/5-auth) TODO
+* [Jwt token based Authentication](https://github.com/hantsy/angular2-sample/wiki/5-auth) 
 * [Testing](https://github.com/hantsy/angular2-sample/wiki/6-testing) TODO
 
 ## Cookbook

@@ -1,4 +1,4 @@
-# Authenticiaton 
+# Authentication
 
 We follow the steps in [Angular 1.x sample](https://github.com/hantsy/angular-es6-sample/wiki/auth). I will create some facilities.
 
