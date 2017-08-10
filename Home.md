@@ -16,4 +16,4 @@ Welcome to the angular2-sample wiki!
 
 ## References
 
-* [Angular 2 Tutorial]https://www.sitepoint.com/angular-2-tutorial/
+* [Angular 2 Tutorial](https://www.sitepoint.com/angular-2-tutorial/)

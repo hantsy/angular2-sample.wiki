@@ -12,27 +12,24 @@ Firstly create a project via `ng` command provided by [Angular CLI](https://gith
 ng new ng2-hello-material
 ```
 
+`@angular/animations` is included in Angular 4 release. Some Angular Material components depends on `@angular/animations`.
+
+```
+npm install --save @angular/animations
+```
+
 ## Install Angular Material2
 
 Follow the [Angular Material Getting Started Guide](https://material.angular.io/guide/getting-started) to install add Angular Material features to the project.
 
-1. Install Angular Material.
-
-	```
-	npm install --save @angular/material @angular/cdk
-	```
-2. Install angular animations.
-   
-   In Angular 4, `@angular/animations` is included in the release. Some Angular Material components depends on `@angular/animations`.
-   
-   ```
-   npm install --save @angular/animations
-   ```
+```
+npm install --save @angular/material @angular/cdk
+```
 
 At the moment when I wrote this post, this project is still in progress, check the [Github page](https://github.com/angular/material2) to get the available components.
 
 
-## Import Angular Material NgModule
+### Import Angular Material NgModule
 
 Open *src/app/app.module.ts* file, import Angular Material 2 module.
 
@@ -88,7 +85,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 export class AppModule {}
 ```
 
-## Gesture support
+### Add gesture support
 
 Optionally if you use some gesture based components(md-slide-toggle, md-slider, mdTooltip), you need to install extra dependency: **HammerJS**.
 
@@ -102,7 +99,7 @@ Then import it in *src/app/app.module.ts*.
 import 'hammerjs';
 ```
 
-## Add a theme
+### Add a theme
 
 Angular Material comes prepackaged with several pre-built theme css files. These theme files also include all of the styles for core (styles common to all components), so you only have to include a single css file for Angular Material in your app.
 
@@ -125,7 +122,7 @@ Choose a pre-built theme, add it in `style.scss`.
 
 More details, please read [theming guide](https://material.angular.io/guide/theming), and [component theming guide](https://material.angular.io/guide/theming-your-components).
 
-## Add Material Icons
+### Add Material Icons
 
 If you want to Material Icon with **md-icon**(which supports svg icons or font icons), add the following in the *index.html*.
 
@@ -137,6 +134,12 @@ Or import this css resource in your *style.css* file.
 ```
 @import '~https://fonts.googleapis.com/icon?family=Material+Icons'
 ```
+
+## Sample codes 
+
+The Angular Material based sample is moved to a new repository under my Github.com.
+
+https://github.com/hantsy/angular2-material-sample
 
 Beside the official Material support, there are some third party projects.
 
