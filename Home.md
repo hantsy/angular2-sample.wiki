@@ -14,7 +14,7 @@ Welcome to the angular2-sample wiki!
 * [Angular Material2](https://github.com/hantsy/angular2-sample/wiki/material2) 
 * [Add Covalent Components](https://github.com/hantsy/angular2-sample/wiki/covalent-comp)
 * [Handle token based Authentication via `IHttpInterceptor`](https://github.com/hantsy/angular2-sample/wiki/auth-http)
-* [Create a Firebase backend application](https://github.com/hantsy/angular2-sample/wiki/firebase) TODO
+* [Create a Firebase backend application](https://github.com/hantsy/angular2-sample/wiki/firebase)
 
 ## References
 
