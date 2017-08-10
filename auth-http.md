@@ -1,4 +1,4 @@
-# Handle Jwt token based Authentication via `IHttpInterceptor`
+# Handle token based Authentication via `IHttpInterceptor`
 
 Covalent provides a useful http intereceptor to interecept http request and response as AngularJS 1.x
 
@@ -6,13 +6,13 @@ This feature is included in the `@covalent/http` module, which we have installed
 
 ## Create an `IHttpInterceptor` 
 
-When I wrote this post, I used a new microservice sample I am writing as backend APIs which used Spring Session/Spring Security to handle session sharing and http authentication. 
+When I wrote this post, I used a newer microservice sample as backend APIs which used Spring Session/Spring Security to handle session sharing and http authentication. 
 
 1. When the client user is authenticated successfully, it will add a `X-Auth-Token` in the http response header.
 2. Store `X-Auth-Token` to local storage.
 3. Add this `X-Auth-Token` to any request header to access the protected resources.
 
-Create an `IHttpInterceptor` implementation to process Token based authentication, and implements all requireds methods of this interface.
+Create an `IHttpInterceptor` implementation class to implement all requireds methods of this interface, and process token based authentication.
 
 1. `onRequest`, when starts a request, try to add `X-Auth-Token` into request headers.
 2. `onResponse`, when a request get a response successfully, try to check if there is a `X-Auth-Token` in the response header.
